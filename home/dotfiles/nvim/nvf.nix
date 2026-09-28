@@ -1,6 +1,5 @@
 { pkgs, ... }:
 let
-  flakePath= "/etc/nixos";
   tab-pin = pkgs.vimUtils.buildVimPlugin {
     name = "tab-pin";
     src = ./my-plugins/tab-pin;
@@ -99,28 +98,15 @@ in
         after = [ "promise-async" "statuscol" ];
         setup = builtins.readFile ./plugin/ufo.lua;
       };
-      comment-nvim = {
-        package = pkgs.vimPlugins.comment-nvim;
-        setup = ''
-          require("Comment").setup({
-            toggler = {
-              line = "<C-h>",  -- Normal mode toggle line comment
-              block = "<C-h>", -- Normal mode toggle block comment
-            },
-            opleader = {
-              line = "<C-h>",  -- Visual/Operator-pending line comment
-              block = "<C-h>", -- Visual/Operator-pending block comment
-            },
-          })
-        '';
-      };
+
+
 
 
       fzf = { package = telescope-fzf-native-nvim; };
       telescope = { package = telescope-nvim; after = [ "fzf" ]; setup = builtins.readFile ./plugin/telescope.lua; };
       notify = { package = nvim-notify; };
 
-      conform = { package = conform-nvim; setup = builtins.readFile ./plugin/conform.lua; };
+
       tab-pin = {
         package = tab-pin;
         setup = ''
@@ -146,18 +132,10 @@ in
         '';
       };
 
-      cmp = { package = nvim-cmp; };
-      cmp-nvim-lsp = { package = cmp-nvim-lsp; };
-      crates = {
-        package = crates-nvim;
-      };
+
       lspconfig = {
         package = nvim-lspconfig;
-        after = [ "crates" ];
         setup = builtins.readFile ./plugin/lsp.lua + ''
-          local hostname = vim.uv.os_gethostname()
-          local flake_path = "${flakePath}"
-
           vim.lsp.config("nixd", {
             cmd = { "nixd" },
             filetypes = { "nix" },
@@ -166,18 +144,6 @@ in
               nixd = {
                 nixpkgs = {
                   expr = "import <nixpkgs> { }",
-                },
-                options = {
-                  nixos = {
-                    expr = string.format('(builtins.getFlake "%s").nixosConfigurations.%s.options', flake_path, hostname),
-                  },
-                  home_manager = {
-                    expr = string.format(
-                      '(builtins.getFlake "%s").nixosConfigurations.%s.options.home-manager.users.type.getSubOptions []',
-                      flake_path,
-                      hostname
-                    ),
-                  },
                 },
               },
             },

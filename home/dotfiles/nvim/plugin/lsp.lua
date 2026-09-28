@@ -1,11 +1,17 @@
- local crates = require("crates")
-
-crates.setup({
-    -- Automatically reload information from crates.io when entering or editing a Cargo.toml buffer
-    autoload = true,
-    autoupdate = true,
-    loading_indicator = true,
- })
+vim.api.nvim_create_autocmd("BufRead", {
+    group = vim.api.nvim_create_augroup("CratesSetup", { clear = true }),
+    pattern = "Cargo.toml",
+    callback = function()
+        local ok, crates = pcall(require, "crates")
+        if ok then
+            crates.setup({
+                autoload = true,
+                autoupdate = true,
+                loading_indicator = true,
+            })
+        end
+    end,
+})
 
 vim.diagnostic.config({
     signs = {
@@ -88,8 +94,10 @@ vim.lsp.config("lua_ls", {
         globals = { "vim" },
       },
       workspace = {
-        -- Make the server aware of Neovim runtime files for auto-completion
-        library = vim.api.nvim_get_runtime_file("", true),
+        -- Make the server aware of Neovim runtime files without scanning all runtime plugins
+        library = {
+          vim.env.VIMRUNTIME,
+        },
         checkThirdParty = false,
       },
       telemetry = { enable = false },

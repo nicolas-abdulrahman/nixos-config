@@ -104,7 +104,7 @@
             "${mod}+button3" = "mode resize";                    # Enter resize mode
             "${mod}+Shift+c" = "reload";                   # Reload i3 config without restart
             "${mod}+Shift+r" = "restart";                  # In-place restart i3 (0.1s!)
-            "${mod}+Shift+e" = "exec i3-nagbar -t warning -m 'Exit i3?' -b 'Yes' 'i3-msg exit'";
+            "${mod}+Shift+m" = "exec i3-nagbar -t warning -m 'Exit i3?' -b 'Yes' 'i3-msg exit'";
 
             # --- Audio & Brightness (Fn keys) ---
             "XF86AudioRaiseVolume" = "exec --no-startup-id ${pkgs.pamixer}/bin/pamixer -i 5";

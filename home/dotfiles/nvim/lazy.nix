@@ -114,7 +114,34 @@
           }
                 # File history in Quickfix
           { mode = "n"; key = "<A-g>"; action = "<cmd>0Gclog<CR>"; }
-
         ];
+      };
+
+      "crates.nvim" = {
+        package = pkgs.vimPlugins.crates-nvim;
+        event = [ "BufRead Cargo.toml" ];
+      };
+
+      "comment.nvim" = {
+        package = pkgs.vimPlugins.comment-nvim;
+        event = [ "BufReadPost" "BufNewFile" ];
+        setupModule = "Comment";
+        setupOpts = {
+          toggler = {
+            line = "<C-h>";
+            block = "<C-h>";
+          };
+          opleader = {
+            line = "<C-h>";
+            block = "<C-h>";
+          };
+        };
+      };
+
+      "conform.nvim" = {
+        package = pkgs.vimPlugins.conform-nvim;
+        event = [ "BufWritePre" ];
+        cmd = [ "ConformInfo" ];
+        after = builtins.readFile ./plugin/conform.lua;
       };
     }

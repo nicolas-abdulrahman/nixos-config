@@ -99,7 +99,7 @@ in{
     };
     laptop = mkHost {
       hostname = "laptop";
-      users = [  "stanley"];
+      users = [ "nasr" "stanley"];
     };
     wsl = mkHost {
       hostname = "wsl";

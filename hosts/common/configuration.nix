@@ -5,6 +5,7 @@
     inputs.sops-nix.nixosModules.sops # <-- This makes the 'sops' option exist!
     ./users.nix
     ../modules/kanata
+    ../modules/nginx
     ./desktop_manager.nix
     ./gui.nix
     ./security.nix
