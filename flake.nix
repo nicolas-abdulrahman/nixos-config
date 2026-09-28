@@ -96,6 +96,7 @@ in{
     desktop = mkHost {
       hostname = "desktop";
       users = [ "nick" "nasr" "lfs" ];
+      configuration = { hypr  =true;docker = true;};
     };
     laptop = mkHost {
       hostname = "laptop";

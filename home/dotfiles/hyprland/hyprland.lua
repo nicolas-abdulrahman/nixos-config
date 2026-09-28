@@ -86,6 +86,16 @@
         monitor = secondary_monitor,
         maximize = true
     })
+
+    -- Keep Pratello browser window completely opaque (no inactive transparency)
+    hl.window_rule({
+        match = {
+            class = "firefox",
+            title = ".*Pratello.*"
+        },
+        opaque = true,
+        opacity = { 1.0, 1.0 },
+    })
 local function exec_wez(session, workspace, custom_cmd)
   local workspace_prefix= workspace and string.format("[workspace %s silent] ", workspace) or ""
          local fish_script = [[

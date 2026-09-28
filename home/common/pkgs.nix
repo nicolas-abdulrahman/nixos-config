@@ -81,7 +81,7 @@ home.packages = with pkgs;
   (lib.optionals full [
     # Browsers & Media
     google-chrome brave thunderbird spotify qbittorrent
-    obs-studio audacity blender krita gimp
+    obs-studio audacity blender krita gimp obsidian
     
     # Utilities & Office
     wireshark metabase texliveFull prismlauncher protonup-qt 

@@ -11,7 +11,7 @@ end
 vim.keymap.set("n", "<leader>pe", "<cmd>Ex<CR>", M("Open file explorer"))
 vim.keymap.set("n", "<C-s>", ":wa!<CR>", M("Save all files"))
 vim.keymap.set("n", "ss", ":wa!<CR>", M("Save all files alternative"))
-vim.keymap.set("n", "<leader>s", ":wa!<CR>", M("Leader save all files"))
+vim.keymap.set("n", "<leader>sa", ":wa!<CR>", M("Leader save all files"))
 vim.keymap.set("n", "<leader>so", function()
     vim.cmd("wa!")
     vim.cmd("so")

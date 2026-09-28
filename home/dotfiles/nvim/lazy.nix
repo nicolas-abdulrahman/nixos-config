@@ -117,31 +117,36 @@
         ];
       };
 
-      "crates.nvim" = {
-        package = pkgs.vimPlugins.crates-nvim;
-        event = [ "BufRead Cargo.toml" ];
-      };
-
-      "comment.nvim" = {
-        package = pkgs.vimPlugins.comment-nvim;
-        event = [ "BufReadPost" "BufNewFile" ];
-        setupModule = "Comment";
+      # Auto-save toggle plugin
+      "auto-save.nvim" = {
+        package = pkgs.vimPlugins.auto-save-nvim;
+        setupModule = "auto-save";
         setupOpts = {
-          toggler = {
-            line = "<C-h>";
-            block = "<C-h>";
-          };
-          opleader = {
-            line = "<C-h>";
-            block = "<C-h>";
+          debounce_delay = 100;
+          trigger_events = {
+            immediate_save = [ "BufLeave" "FocusLost" "QuitPre" "VimSuspend" ];
+            defer_save = [ "InsertLeave" "TextChanged" "TextChangedI" ];
+            cancel_deferred_save = [ ];
           };
         };
+        cmd = [ "ASToggle" ];
+        keys = [
+          { mode = "n"; key = "<leader>ss"; action = ":ASToggle<CR>"; }
+        ];
       };
 
-      "conform.nvim" = {
-        package = pkgs.vimPlugins.conform-nvim;
-        event = [ "BufWritePre" ];
-        cmd = [ "ConformInfo" ];
-        after = builtins.readFile ./plugin/conform.lua;
+      # UI dependency for Minty
+      "volt" = {
+        package = pkgs.vimPlugins.nvzone-volt;
+      };
+
+      # Color wheel & shades picker
+      "minty" = {
+        package = pkgs.vimPlugins.nvzone-minty;
+        cmd = [ "Shades" "Huefy" ];
+        keys = [
+          { mode = "n"; key = "<leader>cp"; action = ":Huefy<CR>"; }
+          { mode = "n"; key = "<leader>co"; action = ":Shades<CR>"; }
+        ];
       };
     }
