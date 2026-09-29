@@ -52,6 +52,7 @@
             "${mod}+t" = "exec ${pkgs.st}/bin/st";
             "${mod}+y" = "exec ${pkgs.wezterm}/bin/wezterm";
             "${mod}+f" = "exec ${pkgs.firefox}/bin/firefox";
+            "${mod}+b" = "exec surf";
             "${mod}+space" = "exec ${pkgs.rofi}/bin/rofi -show drun"; # Fast App Launcher
 
             # --- Window Actions ---

@@ -10,6 +10,7 @@
     ./firefox
     ./i3
     ./kanata
+    ./surf
     ./xdg
     ./zsh
   ] ++ (if hypr then [ ./hyprland ] else []);

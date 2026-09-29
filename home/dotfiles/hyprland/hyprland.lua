@@ -151,6 +151,9 @@ end
     end)
         --
     
+    hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hyprlauncher"))
+    hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd("walker"))
+
     hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
     hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("eww open --toggle searchbar"))
     -- hl.bind(mainMod .. " + A", hl.dsp.window.fullscreen({ action = "toggle" }))
@@ -217,9 +220,9 @@ end
     end
 
     -- ============================================================================
-    -- SPECIAL WORKSPACES: "ai", "browser", "other" (WIN + SPACE -> a/b/o)
+    -- SPECIAL WORKSPACES: "ai", "browser", "other" (WIN + CTRL + SPACE -> a/b/o)
     -- ============================================================================
-    hl.bind(mainMod .. " + SPACE", hl.dsp.submap("special_ws"))
+    hl.bind(mainMod .. " + CTRL + SPACE", hl.dsp.submap("special_ws"))
 
     hl.define_submap("special_ws", function()
         local function toggle_special_and_reset(name)

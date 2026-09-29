@@ -11,9 +11,13 @@ let
 in
 {
   wayland.windowManager.hyprland.enable = true;
+
+  home.packages = with pkgs; [
+    hyprlauncher
+    walker
+  ];
+
   xdg.configFile."hypr/hyprland.lua".source =
-    if builtins.pathExists livePath
-    then config.lib.file.mkOutOfStoreSymlink livePath
-    else ./hyprland.lua;
+    config.lib.file.mkOutOfStoreSymlink livePath;
   xdg.configFile."hypr/hyprsplit/init.lua".source = hyprsplitLua;
 }

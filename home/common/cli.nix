@@ -31,7 +31,7 @@
     # Essentials
     pcmanfm 
     cacert iproute2 inetutils nettools xremap tmux
-    zsh wget curl jq file glib nix-index tree lsof st surf 
+    zsh wget curl jq file glib nix-index tree lsof st
 
     # cool to have
     ffmpeg imagemagick 

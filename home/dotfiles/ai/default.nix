@@ -133,10 +133,18 @@ in
     text = builtins.toJSON {
       effort = "medium";
       artifactReviewPolicy = "agent-decides";
-      toolPermission = "proceed-in-sandbox";
+      toolPermission = "proceed-in-sandbox"; #
       permissions = {
+        allowed_read_paths = [
+        "/usr/include"
+        "/etc"
+        "/var/log"
+        "/nix/store"
+    ];
         allow = [
           "command(nix)"
+          "command(nix-instantiate)"
+          "command(nix-build)"
           "command(ls)"
           "command(find)"
           "command(rg)"
