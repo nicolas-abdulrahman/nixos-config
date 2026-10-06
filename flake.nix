@@ -17,7 +17,7 @@
     nvf.url = "github:NotAShelf/nvf";
     nur.url = "github:nix-community/NUR";
     nixcord.url = "github:FlameFlag/nixcord";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable"; # Bleeding edge
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable"; # Bleeding edge
     sops-nix.url = "github:Mic92/sops-nix";
     
     continue = {
@@ -32,6 +32,10 @@
   outputs = inputs @ { self, nixpkgs, nvf, home-manager, nur, nixpkgs-unstable, nixgl, nixos-wsl, ... }:
     let
       system = "x86_64-linux";
+      overlayChartdb = final: prev: {
+        chartdb = prev.callPackage ./pkgs/chartdb/chartdb.nix {};
+      };
+
       pkgs = import nixpkgs {
         inherit system;
         config = {
@@ -39,9 +43,13 @@
           # Keep your insecure packages here too
           permittedInsecurePackages = [ "dotnet-sdk-6.0.428" ];
         };
+        overlays = [ overlayChartdb ];
       };
       pkgs-unstable = import nixpkgs-unstable{
         inherit system;
+        config = {
+          allowUnfree = true;
+        };
       };
 
       customPkgs = pkgs.extend (final: prev: {
@@ -85,6 +93,7 @@
     modules = [
       ./hosts/common/configuration.nix
       ./hosts/${hostname}/configuration.nix
+      { nixpkgs.overlays = [ overlayChartdb ]; }
 
                   ({
         networking.hostName = hostname;
@@ -112,6 +121,7 @@ in{
         nick = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           extraSpecialArgs = {
+            pkgs-unstable = pkgs-unstable;
             inherit inputs;
             username = "nick";
             hypr = true;
@@ -146,6 +156,7 @@ in{
       packages.${system} = {
         nvim = nvfPkg;
         godot = godotModule.app;
+        chartdb = pkgs.chartdb;
       };
 
       devShells.${system} = {
@@ -165,6 +176,10 @@ in{
       apps.${system} = {
         godot4 = godotModule.app;
         godot = godotModule2.app;
+        chartdb = {
+          type = "app";
+          program = "${pkgs.chartdb}/bin/chartdb";
+        };
       };
     };
 }
