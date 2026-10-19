@@ -98,8 +98,8 @@
           { mode = "n"; key = "<A-v>"; action = "<cmd>Gvdiffsplit<CR>"; }
 
           # Diff navigation (next / previous change)
-          { mode = "n"; key = "<A-j>"; action = "]c"; }
-          { mode = "n"; key = "<A-k>"; action = "[c"; }
+          { mode = "n"; key = "<A-n>"; action = "]c"; }
+          { mode = "n"; key = "<A-m>"; action = "[c"; }
 
           # Diff resolution (accept Left / accept Right)
           # Works in both 2-way diffs and 3-way merge conflicts

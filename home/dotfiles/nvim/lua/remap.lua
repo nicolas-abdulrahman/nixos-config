@@ -23,8 +23,6 @@ vim.keymap.set("n", "<leader>qa", "<cmd>qa!<cr>", M("Force quit all"))
 vim.keymap.set("v", "<Tab>", ">gv", M("Indent selection right"))
 vim.keymap.set("v", "<S-Tab>", "<gv", M("Indent selection left"))
 vim.keymap.set("t", "<A-Space>", [[<C-\><C-n>]], M("Exit terminal mode"))
-vim.keymap.set("n", "<A-j>", ":cnext<CR>", M("Next quickfix item"))
-vim.keymap.set("n", "<A-k>", ":cprev<CR>", M("Previous quickfix item"))
 vim.keymap.set("n", "<A-d>", function()
     local qflist = vim.fn.getqflist()
     local idx = vim.fn.getqflist({ idx = 0 }).idx
@@ -68,6 +66,8 @@ vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], M("Terminal mode escape to normal")
 
 -- BUFFERS & TERMINALS
 vim.keymap.set("n", "ter", "<cmd>:term<CR>", M("Open terminal buffer"))
+vim.keymap.set({ "n", "t" }, "<A-t>", "<cmd>tabnew | term fish<CR>i", M("Open fish terminal in a new tab"))
+vim.keymap.set("n", "<leader>ot", "<cmd>tabnew | term fish<CR>i", M("Open fish terminal in a new tab"))
 vim.keymap.set("n", "<leader>ba", "<cmd>%bwipeout!<CR>", M("Wipe all listed buffers"))
 vim.keymap.set("n", "<leader>bd", "<cmd>bdelete!<CR>", M("Delete current buffer"))
 
@@ -143,6 +143,8 @@ vim.keymap.set("n", "<M-w>", function()
   end
 end, { desc = "Quickfix previous item" })
 
+vim.keymap.set('n', '<A-s>', '<cmd>cnext<cr>', { desc = 'Quickfix: Next (down)' })
+vim.keymap.set('n', '<A-d>', '<cmd>cprev<cr>', { desc = 'Quickfix: Prev (up)' })
 
 
 

@@ -64,12 +64,21 @@
         },
         master = {
             new_status = "master",
+            special_scale_factor = 0.8,
         },
     })
 
     -- ============================================================================
     -- WINDOW RULES
     -- ============================================================================
+      hl.window_rule({
+        match = {
+            workspace = "^special:.*$",
+        },
+        float = true,
+        size = { "80%", "80%" },
+        center = true,
+    })
     hl.window_rule({
         match = {
             class = "^[Gg]odot$",
@@ -85,7 +94,7 @@
         },
         monitor = secondary_monitor,
         maximize = true
-    })
+   })
 
     -- Keep Pratello browser window completely opaque (no inactive transparency)
     hl.window_rule({
@@ -95,12 +104,16 @@
         },
         opaque = true,
     })
-local function exec_wez(session, workspace, custom_cmd)
+local function exec_wez(workspace,  custom_cmd)
+    local session= workspace
+     if session > 10 then
+         session= session- 10
+     end
+
   local workspace_prefix= workspace and string.format("[workspace %s silent] ", workspace) or ""
          local fish_script = [[
         set -l session $argv[1]
         set -l custom_cmd $argv[2]
-        hyprctl notify 1 5000 0 "Session: $session" 2>/dev/null
 
         if tmux has-session -t "$session" 2>/dev/null
           tmux new-session -t "$session" 
@@ -117,6 +130,7 @@ local function exec_wez(session, workspace, custom_cmd)
         local cmd = string.format(
             "%swezterm start -- fish -c '%s' '%s' '%s'",
             workspace_prefix,
+
             fish_script,
             session,
             safe_custom_cmd
@@ -139,14 +153,14 @@ end
             end
         end
 
-        hl.notification.create({
-            text = string.format("%s workspace name: %s ",ws, name),
-            duration = "5000",
-          font_size = 25,
-            icon = 1,		  -- Info icon
-            color = "rgb(89b4fa)",    -- Optional color
-        })
-        exec_wez(name )
+        -- hl.notification.create({
+        --     text = string.format("%s workspace name: %s ",ws, name),
+        --     duration = "5000",
+        --   font_size = 25,
+        --     icon = 1,		  -- Info icon
+        --     color = "rgb(89b4fa)",    -- Optional color
+        -- })
+        exec_wez(tonumber(name) )
     end)
         --
     
@@ -172,7 +186,9 @@ end
     hl.bind(mainMod .. " + CTRL + SHIFT + M", hl.dsp.exec_cmd("systemctl hibernate"))
     hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("grimblast copy area"))
     hl.bind(mainMod .. " + SHIFT + CTRL + S", hl.dsp.exec_cmd("grimblast save area"))
-
+    hl.bind(mainMod .. "  + A",hl.dsp.workspace.toggle_special("ai"))
+                
+    
     -- ============================================================================
     -- WORKSPACE PAIRS (0-9 SLOTS) & MONITOR SWAP
     -- ============================================================================
@@ -221,7 +237,7 @@ end
     -- ============================================================================
     -- SPECIAL WORKSPACES: "ai", "browser", "other" (WIN + CTRL + SPACE -> a/b/o)
     -- ============================================================================
-    hl.bind(mainMod .. " + CTRL + SPACE", hl.dsp.submap("special_ws"))
+  --  hl.bind(mainMod .. " + CTRL + SPACE", hl.dsp.submap("special_ws"))
 
     hl.define_submap("special_ws", function()
         local function toggle_special_and_reset(name)
@@ -280,12 +296,12 @@ end
 
 
 
-        exec_wez(1, 1)
-        exec_wez(2, 2)
-        exec_wez(11, 11)
-        exec_wez(12, 12)
-        exec_wez(11, 11)
-        hl.exec_cmd("[workspace  3 silent] firefox")
+        exec_wez(2)
+        exec_wez(11)
+        exec_wez(13)
+        hl.exec_cmd("[workspace 1 silent] firefox")
+        hl.exec_cmd("[workspace special:ai silent] antigravity")
+        hl.exec_cmd("[workspace 3 silent] obsidian")
     end)
 
     -- ============================================================================

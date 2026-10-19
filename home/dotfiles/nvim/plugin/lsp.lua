@@ -48,7 +48,42 @@ local function on_attach(client, bufnr)
     vim.keymap.set("n", "<C-Space>", vim.lsp.buf.signature_help, opts)
     vim.keymap.set("n", "<S-Space>", vim.lsp.buf.hover, opts)
     vim.keymap.set("n", "gt", vim.lsp.buf.type_definition, opts)
+    vim.keymap.set("n", "<leader>od", vim.diagnostic.setqflist, opts)
+    vim.keymap.set("n", "<leader>or", vim.lsp.buf.references, opts)
     vim.keymap.set("n", "<leader><leader>d", "<cmd>Telescope diagnostics<CR>", opts)
+
+
+    -- Force LSP results into quickfix
+local function on_list(options)
+  vim.fn.setqflist({}, ' ', options)
+  vim.cmd('copen')
+end
+local function qf(fn)
+  return function() fn({ on_list = on_list }) end
+end
+
+-- ── Jump (g-prefix) ────────────────────────────────────────
+vim.keymap.set('n', 'gd', vim.lsp.buf.definition,       { buffer = true, desc = 'LSP: Definition' })
+vim.keymap.set('n', 'gD', vim.lsp.buf.declaration,      { buffer = true, desc = 'LSP: Declaration' })
+vim.keymap.set('n', 'gT', vim.lsp.buf.type_definition,  { buffer = true, desc = 'LSP: Type Definition' })
+vim.keymap.set('n', 'gi', vim.lsp.buf.implementation,   { buffer = true, desc = 'LSP: Implementation' })
+vim.keymap.set('n', 'gs', vim.lsp.buf.document_symbol,  { buffer = true, desc = 'LSP: Document Symbol' })
+
+-- ── Quickfix view (A-C-prefix, initial-based) ─────────────
+vim.keymap.set('n', '<A-C-r>', vim.lsp.buf.references,           { buffer = true, desc = 'LSP: References (qf)' })          -- R
+vim.keymap.set('n', '<A-C-d>', qf(vim.lsp.buf.declaration),      { buffer = true, desc = 'LSP: Declarations (qf)' })        -- D
+vim.keymap.set('n', '<A-C-D>', qf(vim.lsp.buf.definition),       { buffer = true, desc = 'LSP: Definitions (qf)' })         -- F (deFinition)
+vim.keymap.set('n', '<A-C-t>', qf(vim.lsp.buf.type_definition),  { buffer = true, desc = 'LSP: Type Definitions (qf)' })    -- T
+vim.keymap.set('n', '<A-C-i>', qf(vim.lsp.buf.implementation),   { buffer = true, desc = 'LSP: Implementations (qf)' })     -- I
+vim.keymap.set('n', '<A-C-s>', vim.lsp.buf.document_symbol,      { buffer = true, desc = 'LSP: Document Symbols (qf)' })    -- S (Symbol)
+vim.keymap.set('n', '<A-C-w>', vim.lsp.buf.workspace_symbol,     { buffer = true, desc = 'LSP: Workspace Symbols (qf)' })   -- W
+vim.keymap.set('n', '<A-C-h>', vim.lsp.buf.type_hierarchy,       { buffer = true, desc = 'LSP: Type Hierarchy' })           -- H
+vim.keymap.set('n', '<A-C-o>', vim.lsp.buf.incoming_calls,       { buffer = true, desc = 'LSP: Incoming Calls' })           -- C
+vim.keymap.set('n', '<A-C-O>', vim.lsp.buf.outgoing_calls,       { buffer = true, desc = 'LSP: Outgoing Calls' })           -- O
+
+-- ── Quickfix navigation (global) ──────────────────────────
+vim.keymap.set('n', '<A-s>', '<cmd>cnext<cr>', { desc = 'Quickfix: Next (down)' })
+vim.keymap.set('n', '<A-d>', '<cmd>cprev<cr>', { desc = 'Quickfix: Prev (up)' })
 
 
     --------------------------------------------------------------------------------
@@ -109,9 +144,26 @@ vim.lsp.config("zls", {
     on_attach = on_attach,
 })
 
-vim.lsp.config("gopls", {
+vim.lsp.config('gopls', {
+    -- Use 'on_attach' for buffer-local keymaps or settings
     on_attach = on_attach,
+    cmd = { 'gopls' },
+    -- Use root_markers instead of root_dir
+    root_markers = { 'go.work', 'go.mod', '.git' },
+    filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
+    settings = {
+        gopls = {
+            analyses = {
+                unusedparams = true, -- Reports as a warning by default
+            },
+            staticcheck = true,
+            completeUnimported = true,
+            usePlaceholders = true,
+            buildFlags = { '-tags=integration' },
+        },
+    },
 })
+
 
 vim.lsp.config("cssls", {
     on_attach = on_attach,

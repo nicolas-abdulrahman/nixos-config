@@ -36,6 +36,44 @@
         chartdb = prev.callPackage ./pkgs/chartdb/chartdb.nix {};
       };
 
+      overlayObsidianOpen = final: prev: {
+        obsidian-open = prev.writeShellApplication {
+          name = "obsidian-open";
+          runtimeInputs = [ prev.coreutils prev.xdg-utils prev.python3 ];
+          text = ''
+            VAULT_NAME="Binyan"
+            EXTERNAL_DIR="/programs/obsidian/Binyan/_external"
+
+            if [ $# -eq 0 ]; then
+              echo "Usage: obsidian-open <file.md|directory>" >&2
+              exit 1
+            fi
+
+            mkdir -p "$EXTERNAL_DIR"
+
+            TARGET="$(realpath "$1")"
+            BASENAME="$(basename "$TARGET")"
+
+            if [ ! -e "$TARGET" ]; then
+              echo "Error: Target '$TARGET' does not exist." >&2
+              exit 1
+            fi
+
+            # Symlink file or directory into _external
+            ln -sfn "$TARGET" "$EXTERNAL_DIR/$BASENAME"
+
+            if [ -d "$TARGET" ]; then
+              # Opened a directory: open vault at the external folder path
+              xdg-open "obsidian://open?vault=''${VAULT_NAME}&file=_external"
+            else
+              # Opened a file: URL-encode the path relative to vault
+              ENCODED_FILE=$(python3 -c "import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1]))" "_external/$BASENAME")
+              xdg-open "obsidian://open?vault=''${VAULT_NAME}&file=''${ENCODED_FILE}"
+            fi
+          '';
+        };
+      };
+
       pkgs = import nixpkgs {
         inherit system;
         config = {
@@ -43,7 +81,7 @@
           # Keep your insecure packages here too
           permittedInsecurePackages = [ "dotnet-sdk-6.0.428" ];
         };
-        overlays = [ overlayChartdb ];
+        overlays = [ overlayChartdb overlayObsidianOpen ];
       };
       pkgs-unstable = import nixpkgs-unstable{
         inherit system;
@@ -93,7 +131,7 @@
     modules = [
       ./hosts/common/configuration.nix
       ./hosts/${hostname}/configuration.nix
-      { nixpkgs.overlays = [ overlayChartdb ]; }
+      { nixpkgs.overlays = [ overlayChartdb overlayObsidianOpen ]; }
 
                   ({
         networking.hostName = hostname;
@@ -157,6 +195,7 @@ in{
         nvim = nvfPkg;
         godot = godotModule.app;
         chartdb = pkgs.chartdb;
+        obsidian-open = pkgs.obsidian-open;
       };
 
       devShells.${system} = {

@@ -14,6 +14,15 @@
     ./dotfiles
   ];
 
+  home.file.".psqlrc".text = ''
+    \set QUIET 1
+    \pset null '[null]'
+    \timing on
+    \x auto
+    \set PROMPT1 '%[%033[1;36m%]%n%[%033[0m%]@%[%033[1;32m%]%/%[%033[0m%]%R%# '
+    \unset QUIET
+  '';
+
   programs.bash = {
     enable = true;
     enableCompletion = true;

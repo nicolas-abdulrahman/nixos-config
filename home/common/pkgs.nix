@@ -70,7 +70,7 @@ home.packages = with pkgs;
       ddcutil
       lazy
     zoxide broot nnn kitty st xclip brightnessctl pavucontrol aseprite
-    warp-terminal git-credential-manager android-tools arp-scan nmap
+    warp-terminal git-credential-manager android-tools arp-scan nmap postgresql
   ] ++ 
   # Hyprland: Window manager specific tools
   (lib.optionals hypr [
@@ -82,7 +82,7 @@ home.packages = with pkgs;
     # Browsers & Media
       chartdb
     google-chrome brave thunderbird spotify qbittorrent
-    obs-studio audacity blender krita gimp obsidian
+    obs-studio audacity blender krita gimp obsidian obsidian-open
     
     # Utilities & Office
     wireshark metabase texliveFull prismlauncher protonup-qt 
