@@ -37,7 +37,6 @@ config.keys = {
             args = { "zsh", "-c", "tmux new-session; zsh -i" },
 		}),
 	},
-	{ key = "Enter", mods = wezterm_mod, action = act.ToggleFullScreen },
 	{ key = "q", mods = wezterm_mod, action = act.CloseCurrentTab({ confirm = true }) },
 	{ key = "[", mods = wezterm_mod, action = act.ActivateTabRelative(-1) },
 	{ key = "]", mods = wezterm_mod, action = act.ActivateTabRelative(1) },

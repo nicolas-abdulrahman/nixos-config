@@ -58,16 +58,40 @@ local function on_list(options)
   vim.fn.setqflist({}, ' ', options)
   vim.cmd('copen')
 end
-local function qf(fn)
-  return function() fn({ on_list = on_list }) end
-end
 
+
+local function qf(fn)
+  return function()
+    local win = vim.api.nvim_get_current_win()
+    fn()                                   -- populate quickfix
+    if #vim.fn.getqflist() > 0 then
+      vim.cmd('copen')
+      vim.api.nvim_set_current_win(win)    -- keep focus where you were
+    end
+  end
+end
+    -- Never leave focus in the quickfix window when it opens
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'qf',
+  callback = function()
+    -- Remember where we were, before the qf window grabbed focus.
+    -- Note: by the time FileType fires, focus is already in the qf window,
+    -- so we need the *previous* window.
+    local qf_win = vim.api.nvim_get_current_win()
+    local prev_win = vim.fn.win_getid(vim.fn.winnr('#'))
+    if prev_win ~= 0 and prev_win ~= qf_win then
+      vim.api.nvim_set_current_win(prev_win)
+    end
+  end,
+})
+-- ── Jump (g-prefix) ────────────────────────────────────────
 -- ── Jump (g-prefix) ────────────────────────────────────────
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition,       { buffer = true, desc = 'LSP: Definition' })
 vim.keymap.set('n', 'gD', vim.lsp.buf.declaration,      { buffer = true, desc = 'LSP: Declaration' })
 vim.keymap.set('n', 'gT', vim.lsp.buf.type_definition,  { buffer = true, desc = 'LSP: Type Definition' })
 vim.keymap.set('n', 'gi', vim.lsp.buf.implementation,   { buffer = true, desc = 'LSP: Implementation' })
 vim.keymap.set('n', 'gs', vim.lsp.buf.document_symbol,  { buffer = true, desc = 'LSP: Document Symbol' })
+vim.keymap.set('n', 'gr', vim.lsp.buf.references,       { buffer = true, desc = 'LSP: References' })
 
 -- ── Quickfix view (A-C-prefix, initial-based) ─────────────
 vim.keymap.set('n', '<A-C-r>', vim.lsp.buf.references,           { buffer = true, desc = 'LSP: References (qf)' })          -- R
@@ -77,14 +101,13 @@ vim.keymap.set('n', '<A-C-t>', qf(vim.lsp.buf.type_definition),  { buffer = true
 vim.keymap.set('n', '<A-C-i>', qf(vim.lsp.buf.implementation),   { buffer = true, desc = 'LSP: Implementations (qf)' })     -- I
 vim.keymap.set('n', '<A-C-s>', vim.lsp.buf.document_symbol,      { buffer = true, desc = 'LSP: Document Symbols (qf)' })    -- S (Symbol)
 vim.keymap.set('n', '<A-C-w>', vim.lsp.buf.workspace_symbol,     { buffer = true, desc = 'LSP: Workspace Symbols (qf)' })   -- W
-vim.keymap.set('n', '<A-C-h>', vim.lsp.buf.type_hierarchy,       { buffer = true, desc = 'LSP: Type Hierarchy' })           -- H
+vim.keymap.set('n', '<A-C-h>', vim.lsp.buf.typehierarchy,       { buffer = true, desc = 'LSP: Type Hierarchy' })           -- H
 vim.keymap.set('n', '<A-C-o>', vim.lsp.buf.incoming_calls,       { buffer = true, desc = 'LSP: Incoming Calls' })           -- C
 vim.keymap.set('n', '<A-C-O>', vim.lsp.buf.outgoing_calls,       { buffer = true, desc = 'LSP: Outgoing Calls' })           -- O
 
 -- ── Quickfix navigation (global) ──────────────────────────
 vim.keymap.set('n', '<A-s>', '<cmd>cnext<cr>', { desc = 'Quickfix: Next (down)' })
 vim.keymap.set('n', '<A-d>', '<cmd>cprev<cr>', { desc = 'Quickfix: Prev (up)' })
-
 
     --------------------------------------------------------------------------------
     -- 2. Toggle Inlay Hints with <Space>h (Normal mode)

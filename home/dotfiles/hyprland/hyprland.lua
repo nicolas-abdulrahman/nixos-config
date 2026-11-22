@@ -71,22 +71,38 @@
     -- ============================================================================
     -- WINDOW RULES
     -- ============================================================================
-      hl.window_rule({
-        match = {
-            workspace = "^special:.*$",
-        },
-        float = true,
-        size = { "80%", "80%" },
-        center = true,
-    })
-    hl.window_rule({
-        match = {
-            class = "^[Gg]odot$",
-            title = ".*Godot Engine.*"
-        },
-        fullscreen = true
-    })
 
+    hl.window_rule({
+    match = {
+        class = "^(dragon|dragon-drop|Dragon-drop)$",
+    },
+    float = true,
+    move = "cursor -50% -50%",
+})
+    hl.window_rule({
+    match = {
+        workspace = "^special:.*$",
+    },
+    float = true,
+    size = { "80%", "80%" },
+    center = true,
+})
+
+hl.window_rule({
+    match = {
+        class = "^com.github.nate_xyz.Ripdrag$|^ripdrag$",
+    },
+    float = true,
+    move = "cursor -50% -50%",
+})
+
+hl.window_rule({
+    match = {
+        class = "^[Gg]odot$",
+        title = ".*Godot Engine.*",
+    },
+    fullscreen = true,
+})
     hl.window_rule({
         match = {
             class = "^[Gg]odot$",
@@ -293,6 +309,7 @@ end
         -- Daemons & Background tools
         hl.exec_cmd("hypridle")
         hl.exec_cmd("hyprpaper")
+        hl.exec_cmd("wayscriber -d")
 
 
 

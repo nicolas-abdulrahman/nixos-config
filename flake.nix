@@ -8,6 +8,7 @@
       url = "github:hyprwm/Hyprland";
       
     };
+    openclaw.url = "github:Scout-DJ/openclaw-nix";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -77,16 +78,23 @@
       pkgs = import nixpkgs {
         inherit system;
         config = {
+
           allowUnfree = true;
           # Keep your insecure packages here too
-          permittedInsecurePackages = [ "dotnet-sdk-6.0.428" ];
+          permittedInsecurePackages = [ 
+                "openclaw-2026.6.33"
+            "dotnet-sdk-6.0.428" ];
         };
+
         overlays = [ overlayChartdb overlayObsidianOpen ];
       };
       pkgs-unstable = import nixpkgs-unstable{
         inherit system;
         config = {
           allowUnfree = true;
+          permittedInsecurePackages = [ 
+                "openclaw-2026.6.33"
+        ];
         };
       };
 
@@ -125,13 +133,13 @@
 
 
   nixosConfigurations =  let
-  mkHost = { hostname, users ? [], configuration ? {},  }: nixpkgs.lib.nixosSystem {
+  mkHost = { hostname, users ? [], configuration ? {},  }: pkgs.lib.nixosSystem {
     inherit system;
     specialArgs = { inherit inputs; };
     modules = [
       ./hosts/common/configuration.nix
       ./hosts/${hostname}/configuration.nix
-      { nixpkgs.overlays = [ overlayChartdb overlayObsidianOpen ]; }
+      { pkgs.overlays = [ overlayChartdb overlayObsidianOpen ]; }
 
                   ({
         networking.hostName = hostname;
@@ -159,6 +167,8 @@ in{
         nick = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           extraSpecialArgs = {
+            claw = inputs.openclaw;
+            clawy = pkgs-unstable.openclaw;
             pkgs-unstable = pkgs-unstable;
             inherit inputs;
             username = "nick";

@@ -3,24 +3,28 @@ local actions = require("telescope.actions")
 
 require("telescope").load_extension("fzf")
 
+local actions = require("telescope.actions")
+
 require("telescope").setup({
   defaults = {
     prompt_prefix = " =>",
-        mappings = {
+    mappings = {
       i = {
-        -- Alt+D: Send current/selected item to quickfix and open it
-        ["<M-Right>"] = actions.send_selected_to_qflist + actions.open_qflist,
+        -- Alt+D: Send current/selected item(s) to quickfix and open it
+        ["<M-d>"] = actions.send_selected_to_qflist + actions.open_qflist,
+        -- Alt+W: Send selected (tab-marked) item(s) to quickfix and open it
+        ["<M-w>"] = actions.send_selected_to_qflist + actions.open_qflist,
         -- Alt+X: Send ALL items in search results to quickfix and open it
-        ["<M-Down>"] = actions.send_to_qflist + actions.open_qflist,
+        ["<M-s>"] = actions.send_to_qflist + actions.open_qflist,
       },
       n = {
-       ["<M-Right>"] = actions.send_selected_to_qflist + actions.open_qflist,
-        ["<M-Down>"] = actions.send_to_qflist + actions.open_qflist,
+        ["<M-d>"] = actions.send_selected_to_qflist + actions.open_qflist,
+        ["<M-w>"] = actions.send_selected_to_qflist + actions.open_qflist,
+        ["<M-s>"] = actions.send_to_qflist + actions.open_qflist,
       },
     },
   },
 })
-
 local prefix = "<leader><leader>"
 
 local function map_telescope(key, cmd, name, args)

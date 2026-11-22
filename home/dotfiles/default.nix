@@ -12,6 +12,7 @@
     ./kanata
     ./surf
     ./xdg
+    ./yazi
     ./zsh
   ] ++ (if hypr then [ ./hyprland ] else []);
 }

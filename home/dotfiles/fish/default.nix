@@ -213,8 +213,13 @@
       set -g tide_zig_color "F7A41D"
       set -g tide_zig_icon \ue6a9
 
-
-
+      # Automatically run nix develop . if flake.nix is present in directory
+      function auto_nix_develop --on-variable PWD --description "Run nix develop if flake.nix is in directory"
+        if status is-interactive; and not set -q IN_NIX_SHELL; and test -f "$PWD/flake.nix"
+          nix develop .
+        end
+      end
+      auto_nix_develop
     '';
   };
 }

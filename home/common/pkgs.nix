@@ -67,7 +67,7 @@ in
 home.packages = with pkgs; 
   # Essentials: Daily utilities, CLI tools, and networking
   [
-      ddcutil
+      ddcutil rembg
       lazy
     zoxide broot nnn kitty st xclip brightnessctl pavucontrol aseprite
     warp-terminal git-credential-manager android-tools arp-scan nmap postgresql
@@ -75,7 +75,7 @@ home.packages = with pkgs;
   # Hyprland: Window manager specific tools
   (lib.optionals hypr [
     grimblast mako waybar eww hyprpaper hyprlock hypridle 
-    wf-recorder hyprsunset swayimg xwayland wl-clipboard cliphist
+    wf-recorder hyprsunset swayimg xwayland wl-clipboard cliphist wayscriber
   ]) ++ 
   # Full: Heavy GUI apps, media, and office software
   (lib.optionals full [

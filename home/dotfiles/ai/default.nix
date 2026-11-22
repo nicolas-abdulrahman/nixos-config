@@ -27,6 +27,11 @@ let
     });
 in
 {
+    imports = [
+    ./open_claw.nix
+    ./open_code.nix
+  ];
+
   # Ensure the CLI and required helper binaries are in PATH
   home.packages = with pkgs; [
     pkgs-unstable.antigravity-cli
@@ -143,6 +148,9 @@ in
         "/nix/store"
     ];
         allow = [
+          "command(sed)"
+          "command(cp)"
+          "command(go)"
           "command(nix)"
           "command(nix-instantiate)"
           "command(nix-build)"
