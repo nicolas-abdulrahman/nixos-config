@@ -9,7 +9,6 @@
     ./fish
     ./firefox
     ./i3
-    ./kanata
     ./surf
     ./xdg
     ./yazi

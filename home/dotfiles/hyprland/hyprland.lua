@@ -29,7 +29,7 @@
             enabled = true,
         },
         input = {
-            kb_layout = "us",
+            kb_layout = "us,br",
             follow_mouse = 1,
             sensitivity = 0,
         },
@@ -185,7 +185,7 @@ end
 
     hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("wayscriber --daemon-toggle"))
     hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("eww open --toggle searchbar"))
-    -- hl.bind(mainMod .. " + A", hl.dsp.window.fullscreen({ action = "toggle" }))
+    hl.bind(mainMod .. " + L", hl.dsp.window.fullscreen({ action = "toggle" }))
     hl.bind(mainMod .. " + Q", hl.dsp.window.close())
     hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("xdg-open ~"))
     hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("google-chrome-stable"))

@@ -12,6 +12,7 @@
     ./common/pkgs.nix
     ./common/shell.nix
     ./dotfiles
+    ./modules/kanata/kanata.nix
   ];
 
   home.file.".psqlrc".text = ''

@@ -16,7 +16,7 @@ let
     subPackages = [ "." ];
   };
   anti = pkgs.antigravity-cli.overrideAttrs (oldAttrs: rec {
-      version = "1.2.17";
+      version = "1.5.15";
 
       src = pkgs.fetchurl {
         url = "https://github.com/google-antigravity/antigravity-cli/releases/download/${version}/agy_cli_linux_${
@@ -24,18 +24,17 @@ let
         }.tar.gz";
         hash = "sha256-sO2KfDdbWvOvlz8IpgHkGuuzi6x+gLkiq1TZc6QnVJM=";
       };
+      doInstallCheck = false;
     });
 in
 {
     imports = [
-    ./open_claw.nix
     ./open_code.nix
   ];
 
   # Ensure the CLI and required helper binaries are in PATH
   home.packages = with pkgs; [
-    pkgs-unstable.antigravity-cli
-    pkgs-unstable.antigravity-hub
+    anti
     ripgrep     # CLI ripgrep tool
     findutils   # GNU find tool
     nodejs_26   # Needed to run NPX-based MCP servers
